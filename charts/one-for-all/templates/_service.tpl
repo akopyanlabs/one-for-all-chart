@@ -27,6 +27,9 @@ metadata:
     app.kubernetes.io/name: {{ $app.name | default (include "ofa.fullname" $root) }}
     app.kubernetes.io/version: "{{ $appversion }}"
     {{- include "ofa.labels" $root | nindent 4 }}
+    {{- with $svc.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
 spec:
   {{- if $svc.type }}
   type: {{ $svc.type | default "ClusterIP" }}

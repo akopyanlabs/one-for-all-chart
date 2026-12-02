@@ -21,6 +21,9 @@ services:
         targetPort: 9090
   - name: admin
     type: NodePort
+    labels:
+      tier: admin
+      expose: internal
     ports:
       - name: admin
         protocol: TCP

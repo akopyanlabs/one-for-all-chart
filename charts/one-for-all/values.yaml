@@ -42,6 +42,7 @@ service: {}
 # type: ClusterIP
 # headless: true         # headless-сервис (clusterIP: None). Для StatefulSet — governing-сервис.
 # annotations: {}
+# labels: {}             # дополнительные labels на Service (поверх стандартных)
 # loadBalancerIP: ""
 # externalIPs: []
 # externalTrafficPolicy: ""
@@ -75,6 +76,8 @@ services: []
 #       targetPort: 9090
 # - name: pg-headless      # для StatefulSet
 #   headless: true
+#   labels:
+#     tier: backend
 #   ports:
 #     - port: 5432
 #       targetPort: 5432
