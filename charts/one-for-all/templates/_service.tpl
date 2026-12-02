@@ -30,6 +30,10 @@ metadata:
     {{- with $svc.labels }}
     {{- toYaml . | nindent 4 }}
     {{- end }}
+  {{- with $svc.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 spec:
   {{- if $svc.type }}
   type: {{ $svc.type | default "ClusterIP" }}
