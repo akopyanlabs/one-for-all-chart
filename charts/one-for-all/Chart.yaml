@@ -2,8 +2,8 @@ apiVersion: v2
 name: ofa
 description: Universal Helm chart for deploying applications to Kubernetes
 type: application
-version: 0.2.2
-appVersion: "0.2.2"
+version: 0.2.3
+appVersion: "0.2.3"
 home: https://github.com/akopyanlabs/one-for-all-chart
 sources:
   - https://github.com/akopyanlabs/one-for-all-chart
