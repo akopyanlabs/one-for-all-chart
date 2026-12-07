@@ -29,6 +29,11 @@ serviceAccount: app-sa
 automountServiceAccountToken: false
 hostNetwork: false
 
+annotations:
+  reloader.v1.stakater.com/auto: "true"
+  prometheus.io/scrape: "true"
+  prometheus.io/port: "8080"
+
 strategy:
   type: RollingUpdate
   rollingUpdate:

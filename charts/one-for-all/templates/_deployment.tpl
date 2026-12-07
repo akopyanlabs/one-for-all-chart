@@ -38,6 +38,7 @@ metadata:
     app.kubernetes.io/name: {{ $app.name | default (include "ofa.fullname" $root) }}
     app.kubernetes.io/version: "{{ $appversion }}"
     {{- include "ofa.labels" $root | nindent 4 }}
+  {{- include "ofa.annotations" (dict "root" $root "extra" $app.annotations) | nindent 2 }}
 
 spec:
   {{- $replicas := 1 }}
@@ -68,6 +69,7 @@ spec:
         app.kubernetes.io/name: {{ $app.name | default (include "ofa.fullname" $root) }}
         app.kubernetes.io/version: "{{ $appversion }}"
         {{- include "ofa.labels" $root | nindent 8 }}
+      {{- include "ofa.annotations" (dict "root" $root "extra" $app.annotations) | nindent 6 }}
 
     spec:
       {{- if $app.securityContext -}}

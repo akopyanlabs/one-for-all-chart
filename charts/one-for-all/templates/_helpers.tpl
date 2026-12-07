@@ -43,31 +43,17 @@ app.kubernetes.io/part-of: {{ .Values.global.partOf | default .Release.Name }}
 {{- end }}
 
 {{/*
-Reusable annotations block
+Reusable annotations block for workload resources and pod templates.
+Pass-through merge of user annotations (extra → higher priority)
+and global.customAnnotations. No magic: what you write is what renders.
+Parameters:
+  root:  root . context
+  extra: additional map of annotations (e.g. app.annotations)
 */}}
 {{- define "ofa.annotations" -}}
-{{- if or .Values.global.customAnnotations .Values.monitoring .Values.istio .Values.logging }}
+{{- $merged := merge (dict) (.extra | default (dict)) .root.Values.global.customAnnotations -}}
+{{- with $merged }}
 annotations:
-  # user-defined custom annotations
-  {{- if .Values.global.customAnnotations }}
-  {{- toYaml .Values.global.customAnnotations | nindent 2 }}
-  {{- end }}
-
-  # Prometheus auto-discovery
-  {{- if .Values.monitoring }}
-  prometheus.io/scrape: "{{ .Values.monitoring.scrape | default "true" }}"
-  prometheus.io/port: "{{ .Values.monitoring.port | default "9090" }}"
-  prometheus.io/path: "{{ .Values.monitoring.path | default "/metrics" }}"
-  {{- end }}
-
-  # Istio service mesh control
-  {{- if .Values.istio.inject }}
-  sidecar.istio.io/inject: "{{ .Values.istio.inject }}"
-  {{- end }}
-
-  # Logging (Fluentbit, Loki, Vector)
-  {{- if .Values.logging.parser }}
-  fluentbit.io/parser: "{{ .Values.logging.parser }}"
-  {{- end }}
+  {{- toYaml . | nindent 2 }}
 {{- end }}
 {{- end }}

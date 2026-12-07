@@ -32,6 +32,12 @@ serviceAccount: ""
 automountServiceAccountToken: false
 hostNetwork: false
 
+annotations: {}
+# пользовательские annotations на Deployment/StatefulSet и pod template
+# (в apps[] — per-app). Поверх применяются global.customAnnotations.
+# Примеры интеграций: prometheus.io/scrape, sidecar.istio.io/inject и т.п.
+# reloader.v1.stakater.com/auto: "true"
+
 strategy: {}
 # type: RollingUpdate
 # rollingUpdate:

@@ -135,6 +135,7 @@ helm upgrade --install my-app . -n my-namespace --create-namespace -f ci/deploym
 | `tolerations` | list | `[]` | tolerations |
 | `securityContext.pod` | object | `{}` | pod-level securityContext |
 | `securityContext.container` | object | `{}` | container-level securityContext |
+| `annotations` | object | `{}` | Аннотации на Deployment/StatefulSet и pod template (в `apps[]` — per-app); поверх применяются `global.customAnnotations` |
 | `env` | list | `[]` | Список `{name,value}` — переменные окружения |
 | `secrets` | object | `{}` | Ключ/значение → Secret + `secretKeyRef` |
 | `resources` | object | `{}` | `{cpu,memory}` — применяются к limits и requests |
@@ -182,16 +183,20 @@ helm upgrade --install my-app . -n my-namespace --create-namespace -f ci/deploym
 | `job.env` | list | `[]` | Переменные окружения Job |
 | `job.resources` | object | `{}` | Ресурсы Job (limits/requests) |
 
-### Интеграции (annotations)
+### Аннотации интеграций
 
-Эти поля попадают в `annotations` ресурсов и подхватываются соответствующей
-интеграцией, если она установлена в кластере:
+Специальных ключей для интеграций нет — пиши их аннотации напрямую в
+`annotations` (они попадают и на workload, и на pod template, где интеграции
+их и подхватывают):
 
-| Ключ | Описание |
-|------|----------|
-| `monitoring.scrape` / `.port` / `.path` | Prometheus auto-discovery |
-| `istio.inject` | sidecar injection (Istio) |
-| `logging.parser` | Fluentbit / Loki / Vector |
+```yaml
+annotations:
+  prometheus.io/scrape: "true"
+  prometheus.io/port: "8080"
+  prometheus.io/path: "/metrics"
+  sidecar.istio.io/inject: "true"
+  fluentbit.io/parser: json
+```
 
 ### Multi-app
 

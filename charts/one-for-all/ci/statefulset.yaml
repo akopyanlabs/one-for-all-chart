@@ -17,6 +17,10 @@ args:
 serviceAccount: postgres-sa
 automountServiceAccountToken: false
 
+annotations:
+  backup.example.com/enabled: "true"
+  sidecar.istio.io/inject: "true"
+
 service:
   type: ClusterIP
   headless: true         # governing-сервис StatefulSet — даёт pod'ам стабильные DNS-имена

@@ -22,6 +22,7 @@ metadata:
     app.kubernetes.io/name: {{ include "ofa.fullname" . }}
     app.kubernetes.io/version: "{{ .Values.image.tag | default "latest" }}"
     {{- include "ofa.labels" . | nindent 4 }}
+  {{- include "ofa.annotations" (dict "root" . "extra" .Values.annotations) | nindent 2 }}
 spec:
   serviceName: {{ $governingName }}
   replicas: {{ .Values.replicaCount | default 1 }}
@@ -35,6 +36,7 @@ spec:
         app.kubernetes.io/name: {{ include "ofa.fullname" . }}
         app.kubernetes.io/version: "{{ .Values.image.tag | default "latest" }}"
         {{- include "ofa.labels" . | nindent 8 }}
+      {{- include "ofa.annotations" (dict "root" . "extra" .Values.annotations) | nindent 6 }}
     spec:
       {{- with .Values.securityContext.pod }}
       securityContext:
