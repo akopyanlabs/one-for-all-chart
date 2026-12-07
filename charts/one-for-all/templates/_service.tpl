@@ -28,11 +28,15 @@ metadata:
     app.kubernetes.io/version: "{{ $appversion }}"
     {{- include "ofa.labels" $root | nindent 4 }}
     {{- with $svc.labels }}
-    {{- toYaml . | nindent 4 }}
+    {{- range $key, $value := . }}
+    {{ $key }}: {{ tpl (toString $value) $root | quote }}
+    {{- end }}
     {{- end }}
   {{- with $svc.annotations }}
   annotations:
-    {{- toYaml . | nindent 4 }}
+    {{- range $key, $value := . }}
+    {{ $key }}: {{ tpl (toString $value) $root | quote }}
+    {{- end }}
   {{- end }}
 spec:
   {{- if $svc.type }}

@@ -37,7 +37,7 @@ helm.sh/chart: {{ include "ofa.chart" . }}
 app.kubernetes.io/part-of: {{ .Values.global.partOf | default .Release.Name }}
 {{- if .Values.global.customLabels }}
 {{- range $key, $value := .Values.global.customLabels }}
-{{ $key }}: {{ $value | quote }}
+{{ $key }}: {{ tpl (toString $value) $ | quote }}
 {{- end }}
 {{- end }}
 {{- end }}
@@ -51,9 +51,12 @@ Parameters:
   extra: additional map of annotations (e.g. app.annotations)
 */}}
 {{- define "ofa.annotations" -}}
-{{- $merged := merge (dict) (.extra | default (dict)) .root.Values.global.customAnnotations -}}
+{{- $root := .root -}}
+{{- $merged := merge (dict) (.extra | default (dict)) $root.Values.global.customAnnotations -}}
 {{- with $merged }}
 annotations:
-  {{- toYaml . | nindent 2 }}
+  {{- range $key, $value := . }}
+  {{ $key }}: {{ tpl (toString $value) $root | quote }}
+  {{- end }}
 {{- end }}
 {{- end }}

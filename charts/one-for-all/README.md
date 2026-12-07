@@ -198,6 +198,37 @@ annotations:
   fluentbit.io/parser: json
 ```
 
+### Шаблоны в значениях (tpl)
+
+Значения полей `labels`, `annotations`, `command`, `args`, `env[].value` и
+`secrets` могут быть helm-шаблонами с доступом к root-контексту (`.Values`,
+`.Release`, sprig-функции) — они вычисляются в момент рендера:
+
+```yaml
+global:
+  db_host: clickhouse-prod.internal
+
+args:
+  - "-scrape_uri=http://{{ .Values.global.db_host }}:8123"
+
+service:
+  labels:
+    db_datasource_host: "{{ .Values.global.db_host }}"
+    namespace: "{{ .Release.Namespace }}"
+
+env:
+  - name: APP_HOST
+    value: "{{ .Values.global.db_host | upper }}"
+
+secrets:
+  DB_URL: "postgres://app:{{ .Values.secrets.DB_PASSWORD }}@{{ .Values.global.db_host }}/db"
+```
+
+Литеральные двойные фигурные скобки в этих полях экранируй как
+`{{ "{{" }} … {{ "}}" }}`.
+Содержимое `configmap[].data` не шаблонится (там часто живут чужие шаблоны —
+nginx, Go-приложения и т.п.).
+
 ### Multi-app
 
 `apps[]` — список приложений. Каждый элемент поддерживает тот же набор полей,

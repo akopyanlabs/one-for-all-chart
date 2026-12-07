@@ -24,6 +24,7 @@ services:
     labels:
       tier: admin
       expose: internal
+      namespace: "{{ .Release.Namespace }}"
     annotations:
       service.beta.kubernetes.io/aws-load-balancer-type: nlb
     ports:

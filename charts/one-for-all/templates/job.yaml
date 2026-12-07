@@ -20,14 +20,17 @@ spec:
           image: "{{ .Values.job.image.repository }}:{{ .Values.job.image.tag }}"
           imagePullPolicy: {{ .Values.job.image.pullPolicy }}
           {{- if .Values.job.command }}
-          command: {{ .Values.job.command | toJson }}
+          command:
+            {{- range .Values.job.command }}
+            - {{ tpl (toString .) $ | quote }}
+            {{- end }}
           {{- end }}
           {{- if or .Values.job.env .Values.secrets }}
           env:
           {{- with .Values.job.env }}
             {{- range . }}
             - name: {{ .name  }}
-              value: {{ .value  | quote }}
+              value: {{ tpl (toString .value) $ | quote }}
             {{- end }}
           {{- end }}
           {{- $secretName := printf "%s-secret" .Release.Name }}

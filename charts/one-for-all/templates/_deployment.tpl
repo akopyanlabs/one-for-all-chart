@@ -118,14 +118,14 @@ spec:
           {{- if $app.command }}
           command:
             {{- range $app.command }}
-            - {{ . | quote }}
+            - {{ tpl (toString .) $root | quote }}
             {{- end }}
           {{- end }}
 
           {{- if $app.args }}
           args:
             {{- range $app.args }}
-            - {{ . | quote }}
+            - {{ tpl (toString .) $root | quote }}
             {{- end }}
           {{- end }}
           {{- if $app.services }}
@@ -162,7 +162,7 @@ spec:
           {{- with $app.env }}
             {{- range . }}
             - name: {{ .name }}
-              value: {{ .value | quote }}
+              value: {{ tpl (toString .value) $root | quote }}
             {{- end }}
           {{- end }}
           {{- $secret := $app.secrets }}

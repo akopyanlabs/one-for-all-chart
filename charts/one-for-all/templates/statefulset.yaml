@@ -74,13 +74,13 @@ spec:
           {{- if .Values.command }}
           command:
             {{- range .Values.command }}
-            - {{ . | quote }}
+            - {{ tpl (toString .) $ | quote }}
             {{- end }}
           {{- end }}
           {{- if .Values.args }}
           args:
             {{- range .Values.args }}
-            - {{ . | quote }}
+            - {{ tpl (toString .) $ | quote }}
             {{- end }}
           {{- end }}
           {{- if .Values.services }}
@@ -115,7 +115,7 @@ spec:
           {{- with .Values.env }}
             {{- range . }}
             - name: {{ .name }}
-              value: {{ .value | quote }}
+              value: {{ tpl (toString .value) $ | quote }}
             {{- end }}
           {{- end }}
           {{- $secretName := printf "%s-secret" .Release.Name }}

@@ -62,6 +62,8 @@ securityContext:
 env:
   - name: APP_ENV
     value: production
+  - name: NAMESPACE
+    value: "{{ .Release.Namespace }}"
 
 secrets:
   DB_PASSWORD: supersecret
