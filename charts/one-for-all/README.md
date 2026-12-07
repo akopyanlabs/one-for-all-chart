@@ -200,9 +200,10 @@ annotations:
 
 ### Шаблоны в значениях (tpl)
 
-Значения полей `labels`, `annotations`, `command`, `args`, `env[].value` и
-`secrets` могут быть helm-шаблонами с доступом к root-контексту (`.Values`,
-`.Release`, sprig-функции) — они вычисляются в момент рендера:
+Значения полей `image.repository`, `image.tag`, `labels`, `annotations`,
+`command`, `args`, `env[].value` и `secrets` могут быть helm-шаблонами
+с доступом к root-контексту (`.Values`, `.Release`, sprig-функции) — они
+вычисляются в момент рендера:
 
 ```yaml
 global:

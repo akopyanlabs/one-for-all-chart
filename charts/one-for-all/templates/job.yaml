@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: {{ include "ofa.fullname" . }}
-          image: "{{ .Values.job.image.repository }}:{{ .Values.job.image.tag }}"
+          image: "{{ tpl (toString .Values.job.image.repository) $ }}:{{ tpl (toString .Values.job.image.tag) $ }}"
           imagePullPolicy: {{ .Values.job.image.pullPolicy }}
           {{- if .Values.job.command }}
           command:

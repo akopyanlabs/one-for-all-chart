@@ -2,8 +2,10 @@
 global:
   deploymentType: StatefulSet
 
+registry: docker.io
+
 image:
-  repository: postgres
+  repository: "{{ .Values.registry }}/library/postgres"
   tag: "16"
   pullPolicy: IfNotPresent
 

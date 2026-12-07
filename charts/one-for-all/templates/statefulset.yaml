@@ -69,7 +69,7 @@ spec:
       {{- end }}
       containers:
         - name: {{ include "ofa.fullname" . }}
-          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default "latest" }}"
+          image: "{{ tpl (toString .Values.image.repository) $ }}:{{ tpl (toString (.Values.image.tag | default "latest")) $ }}"
           imagePullPolicy: {{ .Values.image.pullPolicy | default "IfNotPresent" }}
           {{- if .Values.command }}
           command:

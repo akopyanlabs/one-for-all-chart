@@ -38,9 +38,10 @@ annotations: {}
 # Примеры интеграций: prometheus.io/scrape, sidecar.istio.io/inject и т.п.
 # reloader.v1.stakater.com/auto: "true"
 #
-# Шаблоны в значениях: labels/annotations, command, args, env[].value и
-# secrets могут быть helm-шаблонами — "{{ .Values.global.host }}",
-# "{{ .Release.Namespace }}". Литеральные "{{" экранируй как {{ "{{" }}
+# Шаблоны в значениях: image.repository/tag, labels/annotations, command,
+# args, env[].value и secrets могут быть helm-шаблонами —
+# "{{ .Values.global.host }}", "{{ .Release.Namespace }}".
+# Литеральные "{{" экранируй как {{ "{{" }}
 
 strategy: {}
 # type: RollingUpdate

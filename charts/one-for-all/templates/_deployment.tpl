@@ -24,6 +24,8 @@ Parameters:
 {{- $imagerepository = $root.Values.image.repository -}}
 {{- $imagepullpolicy = $root.Values.image.pullPolicy | default "IfNotPresent" -}}
 {{- end -}}
+{{- $imagerepository = tpl (toString $imagerepository) $root -}}
+{{- $appversion = tpl (toString $appversion) $root -}}
 
 
 
