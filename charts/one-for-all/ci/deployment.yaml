@@ -1,4 +1,6 @@
 # CI test values: full Deployment (single-app) with every feature enabled.
+imageTag: "1.27.0"
+
 global:
   fullnameOverride: ""
   nameOverride: ""
@@ -9,7 +11,7 @@ global:
     managed-by: helm
   image:
     repository: nginx
-    tag: "1.27.0"
+    tag: "{{ .Values.imageTag }}"
     pullPolicy: IfNotPresent
 
 replicaCount: 2

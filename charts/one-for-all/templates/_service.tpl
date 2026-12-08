@@ -19,6 +19,7 @@ Parameters:
 {{- else -}}
 {{-   $appversion = $root.Values.image.tag | default "latest" -}}
 {{- end -}}
+{{- $appversion = tpl (toString $appversion) $root -}}
 apiVersion: v1
 kind: Service
 metadata:

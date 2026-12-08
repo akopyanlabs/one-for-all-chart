@@ -1,5 +1,6 @@
 {{- if eq .Values.global.deploymentType "StatefulSet" }}
 {{- if .Values.image }}
+{{- $imgTag := tpl (toString (.Values.image.tag | default "latest")) $ -}}
 {{/* Governing service for StatefulSet = serviceName.
    Resolution: first service in services[] with headless: true,
    else single service with headless: true, else fullname fallback. */}}
@@ -20,7 +21,7 @@ metadata:
   name: {{ include "ofa.fullname" . }}
   labels:
     app.kubernetes.io/name: {{ include "ofa.fullname" . }}
-    app.kubernetes.io/version: "{{ .Values.image.tag | default "latest" }}"
+    app.kubernetes.io/version: "{{ $imgTag }}"
     {{- include "ofa.labels" . | nindent 4 }}
   {{- include "ofa.annotations" (dict "root" . "extra" .Values.annotations) | nindent 2 }}
 spec:
@@ -34,7 +35,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: {{ include "ofa.fullname" . }}
-        app.kubernetes.io/version: "{{ .Values.image.tag | default "latest" }}"
+        app.kubernetes.io/version: "{{ $imgTag }}"
         {{- include "ofa.labels" . | nindent 8 }}
       {{- include "ofa.annotations" (dict "root" . "extra" .Values.annotations) | nindent 6 }}
     spec:

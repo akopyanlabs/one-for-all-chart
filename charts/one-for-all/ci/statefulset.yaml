@@ -3,10 +3,11 @@ global:
   deploymentType: StatefulSet
 
 registry: docker.io
+imageTag: "16"
 
 image:
   repository: "{{ .Values.registry }}/library/postgres"
-  tag: "16"
+  tag: "{{ .Values.imageTag }}"
   pullPolicy: IfNotPresent
 
 command:

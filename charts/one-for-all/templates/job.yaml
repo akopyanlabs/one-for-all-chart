@@ -12,7 +12,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: {{ include "ofa.fullname" . }}
-        app.kubernetes.io/version: "{{ .Values.job.image.tag }}"
+        app.kubernetes.io/version: "{{ tpl (toString .Values.job.image.tag) $ }}"
         {{- include "ofa.labels" . | nindent 8 }}
     spec:
       containers:
