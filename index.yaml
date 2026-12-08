@@ -2,6 +2,27 @@ apiVersion: v1
 entries:
   ofa:
   - apiVersion: v2
+    appVersion: 0.2.7
+    created: "2026-12-08T12:03:04.79631048Z"
+    description: Universal Helm chart for deploying applications to Kubernetes
+    digest: 9edb30d9539b5ac891bdd6e62876408ec22c2211bbdab8ffebaee03765572e1c
+    home: https://github.com/akopyanlabs/one-for-all-chart
+    icon: https://raw.githubusercontent.com/helm/website/main/static/img/helm.svg
+    keywords:
+    - helm
+    - kubernetes
+    - deployment
+    - statefulset
+    maintainers:
+    - name: Armen Akopyan
+    name: ofa
+    sources:
+    - https://github.com/akopyanlabs/one-for-all-chart
+    type: application
+    urls:
+    - https://github.com/akopyanlabs/one-for-all-chart/releases/download/ofa-0.2.7/ofa-0.2.7.tgz
+    version: 0.2.7
+  - apiVersion: v2
     appVersion: 0.2.6
     created: "2026-12-07T15:48:24.992897448Z"
     description: Universal Helm chart for deploying applications to Kubernetes
@@ -190,4 +211,4 @@ entries:
     urls:
     - https://github.com/akopyanlabs/one-for-all-chart/releases/download/ofa-0.1.2/ofa-0.1.2.tgz
     version: 0.1.2
-generated: "2026-12-07T15:48:24.993284768Z"
+generated: "2026-12-08T12:03:04.796356667Z"
