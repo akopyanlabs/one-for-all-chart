@@ -20,16 +20,6 @@ entries:
     - https://github.com/akopyanlabs/one-for-all-chart
     type: application
     urls:
-    - https://github.com/akopyanlabs/one-for-all-chart/releases/download/ofa-0.2.7/ofa-0.2.7.tgz
-    version: 0.2.7
-  - apiVersion: v2
-    appVersion: 0.2.6
-    created: "2026-12-07T15:48:24.992897448Z"
-    description: Universal Helm chart for deploying applications to Kubernetes
-    digest: e44e00567e633c753bd881801687bb9e9cd9ec3c0b9600f34d230624c7638049
-    home: https://github.com/akopyanlabs/one-for-all-chart
-    icon: https://raw.githubusercontent.com/helm/website/main/static/img/helm.svg
-    keywords:
     - helm
     - kubernetes
     - deployment
