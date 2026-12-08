@@ -133,14 +133,14 @@ ingress:
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
   hosts:
-    - host: app.example.com
+    - host: "{{ .Release.Name }}.example.com"
       paths:
         - path: /
           pathType: Prefix
           port: 80
   tls:
     - hosts:
-        - app.example.com
+        - "{{ .Release.Name }}.example.com"
       secretName: app-example-com-tls
 
 networkPolicy:

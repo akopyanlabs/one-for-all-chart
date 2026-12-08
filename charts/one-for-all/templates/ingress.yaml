@@ -8,19 +8,21 @@ metadata:
   {{- include "ofa.labels" . | nindent 4 }}
   {{- with .Values.ingress.annotations }}
   annotations:
-    {{- toYaml . | nindent 4 }}
+    {{- range $key, $value := . }}
+    {{ $key }}: {{ tpl (toString $value) $ | quote }}
+    {{- end }}
   {{- end }}
 spec:
   {{- if .Values.ingress.ingressClassName }}
-  ingressClassName: {{ .Values.ingress.ingressClassName }}
+  ingressClassName: {{ tpl (toString .Values.ingress.ingressClassName) $ | quote }}
   {{- end }}
   rules:
     {{- range .Values.ingress.hosts }}
-    - host: {{ .host  }}
+    - host: {{ tpl (toString .host) $ | quote }}
       http:
         paths:
           {{- range .paths }}
-          - path: {{ .path | default "/" }}
+          - path: {{ tpl (toString (.path | default "/")) $ | quote }}
             pathType: {{ .pathType | default "ImplementationSpecific" }}
             backend:
               service:
@@ -34,9 +36,9 @@ spec:
     {{- range .Values.ingress.tls }}
     - hosts:
         {{- range .hosts }}
-        - {{ . }}
+        - {{ tpl (toString .) $ | quote }}
         {{- end }}
-      secretName: {{ .secretName }}
+      secretName: {{ tpl (toString .secretName) $ | quote }}
     {{- end }}
   {{- end }}
 {{- end }}

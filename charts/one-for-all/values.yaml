@@ -39,8 +39,8 @@ annotations: {}
 # reloader.v1.stakater.com/auto: "true"
 #
 # Шаблоны в значениях: image.repository/tag, labels/annotations, command,
-# args, env[].value и secrets могут быть helm-шаблонами —
-# "{{ .Values.global.host }}", "{{ .Release.Namespace }}".
+# args, env[].value, secrets и строковые поля ingress могут быть
+# helm-шаблонами — "{{ .Values.global.host }}", "{{ .Release.Namespace }}".
 # Литеральные "{{" экранируй как {{ "{{" }}
 
 strategy: {}
